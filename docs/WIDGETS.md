@@ -39,6 +39,7 @@ Today there are three:
 | `sekilas://widget/set?id=<id>&token=<t>&state=<base64url JSON>` | Replace the widget's state |
 | `sekilas://widget/peek?id=<id>&token=<t>&title=<text>&actions=<a,b>` | Ask for a peek |
 | `sekilas://widget/clear?id=<id>&token=<t>` | Clear the state: the card shows its empty text and the glyph hides |
+| `sekilas://widget/install?url=<address>` | Offer to install a widget .zip (see [Installing and turning on](#installing-and-turning-on)). No token: it only asks |
 
 Sekilas refuses an unknown command, an unknown or turned-off widget, a wrong token, a state that does not fit the
 manifest, a peek from a widget that did not declare `"peek": true`, a link longer than 32,768 characters and a state
@@ -85,6 +86,12 @@ A .zip is unpacked into a temporary folder that is deleted afterwards. The unpac
 folder, absolute paths, links and other special files, encrypted files, Zip64, more than 2,000 files, a file over 10 MB
 and more than 20 MB in all. The widget is the folder that holds `widget.json`, at the top or one folder down, as in a
 GitHub archive. Nothing in a downloaded or unpacked file runs before you confirm.
+
+A web page can also link to `sekilas://widget/install?url=<address>`, which is how the widgets page on the Sekilas site
+offers one-click installs. The link opens a dialog that names the address and asks before downloading anything, then
+continues as above. It takes no token, and it only accepts an https address of a .zip under
+`github.com/renodesper/sekilas-releases/`; any other address is refused and logged. The widget is still off after it
+is installed.
 
 For a folder or a .zip alike, Sekilas then validates the manifest, checks that the runtime exists on this Mac ("This
 widget needs Node"), and shows what the widget is, which programs it can run, which web pages its buttons can open, what
@@ -134,4 +141,7 @@ These need a Mac with the app running.
 - A script that hangs is stopped after 15 seconds and the island stays responsive.
 - With no widget running, Sekilas's idle CPU stays near 0% in Activity Monitor.
 - A page in Safari that opens `sekilas://widget/set...` without the token is refused.
+- `sekilas://widget/install?url=https%3A%2F%2Fgithub.com%2Frenodesper%2Fsekilas-releases%2Freleases%2Flatest%2Fdownload%2Fdisk-space.zip`
+  opened from Safari shows the download question first, then the install dialog, and nothing is requested before
+  Download. The same link with another address shows nothing and logs a refusal.
 - Removing a widget removes it from the screens and from Settings, and its folder is gone.

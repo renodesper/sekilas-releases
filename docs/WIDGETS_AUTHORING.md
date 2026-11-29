@@ -155,7 +155,7 @@ Send state with `sekilas set`. Every state has a `template` that matches the man
 | `value` | `value` (up to 24 characters), `caption` (up to 40) | A big number or word, as on the Pomodoro card. |
 | `gauge` | `percent` (0 to 100), `label` (up to 40), `resetsAt` (optional date) | An AI Usage row: the number, a bar and when it starts over. |
 | `list` | `rows`: up to 4 of `{ title, subtitle?, time?, tint? }` (text up to 60 characters, `time` a date) | Calendar rows. The card draws 3 and says "+N more". |
-| `countdown` | `endsAt` (a date), `label` (up to 40) | The Pomodoro countdown. Sekilas ticks it, so send it once. It says "Done" when the time comes. |
+| `countdown` | `endsAt` (a date), `label` (up to 40) | The Pomodoro countdown. Sekilas ticks it, so send it once. With more than a day left it reads in days and hours ("18d 20h"), then as a clock for the last day. It says "Done" when the time comes. |
 | `buttons` | `actions`: 1 to 4 action ids | Tinted capsule buttons, two to a row. |
 
 Dates are ISO 8601, like `2026-12-01T09:30:00Z` (fractional seconds are fine). A state may weigh at most 16 KB. The card
