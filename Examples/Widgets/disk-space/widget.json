@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "id": "dev.sekilas.examples.disk-space",
+  "name": "Disk space",
+  "version": "1.0.0",
+  "minSekilas": "1.6.0",
+  "author": "Sekilas",
+  "description": "How full the start-up disk is. Runs when the island opens.",
+  "card": { "template": "gauge", "sizes": ["one", "two", "four"] },
+  "glyph": { "symbol": "internaldrive" },
+  "network": false,
+  "runtime": "zsh",
+  "run": { "command": ["./update.sh"], "on": ["launch", "open"] }
+}

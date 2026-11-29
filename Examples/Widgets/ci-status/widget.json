@@ -1,0 +1,22 @@
+{
+  "manifestVersion": 1,
+  "id": "dev.sekilas.examples.ci-status",
+  "name": "CI status",
+  "version": "1.0.0",
+  "minSekilas": "1.6.0",
+  "author": "Sekilas",
+  "description": "The latest GitHub Actions runs for one repository, from GitHub's public API (no token, so a public repository). Peeks when a new run fails.",
+  "card": { "template": "list", "sizes": ["one", "two", "four"] },
+  "glyph": { "symbol": "hammer.fill" },
+  "peek": true,
+  "network": true,
+  "runtime": "python3",
+  "run": { "command": ["./update.py"], "on": ["launch", "wake", "open"] },
+  "settings": [
+    { "key": "repo", "type": "text", "label": "Repository", "placeholder": "owner/name" },
+    { "key": "branch", "type": "text", "label": "Branch", "default": "main" }
+  ],
+  "actions": [
+    { "id": "open", "label": "Open", "open": "https://github.com/{repo}/actions" }
+  ]
+}

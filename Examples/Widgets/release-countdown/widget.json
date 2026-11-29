@@ -1,0 +1,19 @@
+{
+  "manifestVersion": 1,
+  "id": "dev.sekilas.examples.release-countdown",
+  "name": "Release countdown",
+  "version": "1.0.0",
+  "minSekilas": "1.6.0",
+  "author": "Sekilas",
+  "description": "Counts down to a date you set. Written in TypeScript and run by Node 22.18 or newer, which runs .ts files as they are.",
+  "card": { "template": "countdown", "sizes": ["one", "two", "four"] },
+  "glyph": { "symbol": "flag.checkered" },
+  "peek": true,
+  "network": false,
+  "runtime": "node",
+  "run": { "command": ["./update.ts"], "on": ["launch", "wake", "open"] },
+  "settings": [
+    { "key": "name", "type": "text", "label": "What is coming", "default": "Release" },
+    { "key": "date", "type": "text", "label": "Date and time", "placeholder": "2026-12-24 09:00" }
+  ]
+}
