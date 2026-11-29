@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <a href="https://sekilas.halobosan.id">sekilas.halobosan.id</a>
+</p>
+
+<p align="center">
   <img src="docs/images/island-all-four.png" width="640" alt="The open island showing Pomodoro, Keep Awake, AI Usage and Calendar cards on one screen">
 </p>
 
@@ -13,7 +17,7 @@ This repository holds the downloads and the widget templates for Sekilas. The ap
 
 ## Download
 
-1. Get `Sekilas-<version>.dmg` from the [latest release](https://github.com/renodesper/sekilas-releases/releases/latest).
+1. [Download Sekilas](https://github.com/renodesper/sekilas-releases/releases/latest/download/Sekilas.dmg). The link always starts the newest image. Each release also has it as `Sekilas-<version>.dmg`, and the [release notes](https://github.com/renodesper/sekilas-releases/releases/latest) say what changed.
 2. Open it and drag Sekilas onto Applications.
 3. Open Sekilas. It has no Dock icon, so look at the notch, or right-click it. Settings open with ⌃⌥⌘, .
 
