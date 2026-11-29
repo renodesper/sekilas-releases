@@ -16,7 +16,7 @@ manifest and state reference. The format described here is the one in Sekilas 1.
 | Card | One of five templates (`value`, `gauge`, `list`, `countdown`, `buttons`) in a slot of an open-island screen. |
 | Glyph | A symbol, and up to 6 characters of text, beside the notch while the island is closed. |
 | Peek | A short banner that drops from the island with a title and up to two buttons. |
-| Settings | Text, toggle and choice fields in the Widgets pane of Settings, which the script and the links read. |
+| Settings | Text, toggle and choice fields on the widget's own page in Settings, which the script and the links read. |
 | Actions | Buttons that open a web page or run one of the widget's programs. |
 
 Only one community glyph shows at a time, the one from the widget that became active most recently, and it sits after
@@ -50,8 +50,8 @@ window. The command's exit code 0 only means the link was handed over, so a refu
 Updates are applied at most once a second per widget, and the latest one wins. A held update waits in a single sleeping
 task, so nothing runs when nothing is held. Peeks are limited to one a minute per widget. A peek that arrives while the
 island is open or already showing another peek waits in a queue of at most three and is dropped after a minute. A
-peek from an official widget, such as a meeting starting or Focus ending, is never replaced by a widget's peek. Each widget's peeks can be muted in the
-Widgets pane.
+peek from an official widget, such as a meeting starting or Focus ending, is never replaced by a widget's peek. Each widget's peeks can be muted on
+its page in Settings.
 
 ### The token
 
@@ -99,8 +99,11 @@ it says about the network, and its settings. You confirm before it is copied in.
 to be removed first.
 
 An installed widget is off. Turning it on is a separate step, and until then it has no card, glyph or peek, takes no
-links and runs nothing. Each widget in the pane also has "Show in Finder", "Show Log" and "Remove…". Removing deletes
-its folder and everything Sekilas kept about it: its settings, its last state and its place on the screens.
+links and runs nothing. The Widgets pane is where you install and manage them: the install buttons, a "Needs attention" list when a
+widget's last run failed, one row per widget with its description, a switch and a chevron that opens the widget's page,
+any skipped folders, and the `sekilas` command. It says so when nothing is installed yet. Every installed widget also has a page of its own in the Settings sidebar,
+under a "Your widgets" label, with its settings, an About group and "Show in Finder", "Show Log" and "Remove…".
+Removing deletes its folder and everything Sekilas kept about it: its settings, its last state and its place on the screens.
 
 Once on, a widget appears in the slot pickers of the Screens pane. A slot only offers a widget whose card supports that
 layout (the `sizes` in the manifest).
