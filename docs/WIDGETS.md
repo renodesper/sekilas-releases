@@ -19,9 +19,59 @@ manifest and state reference. The format described here is the one in Sekilas 1.
 | Settings | Text, toggle and choice fields on the widget's own page in Settings, which the script and the links read. |
 | Actions | Buttons that open a web page or run one of the widget's programs. |
 
-Only one community glyph shows at a time, the one from the widget that became active most recently, and it sits after
-the official glyphs. A card with nothing pushed yet shows the widget's name and "No data yet". After a restart it shows
-the last state the widget pushed.
+A card with nothing pushed yet shows the widget's name and "No data yet". After a restart it shows the last state the
+widget pushed.
+
+## Which part of the app each thing changes
+
+Two files drive everything. The manifest (`widget.json`) says who the widget is and what it may do. The state, pushed
+with `sekilas set`, says how it looks right now. Read a row of this map left to right to see which surfaces a field
+touches.
+
+<img src="images/widget-map.png" width="820" alt="A table of every manifest, state and peek field against the five surfaces it changes: card, glyph, peek, settings page and actions">
+
+Content, colour, glyph and buttons come from the state, so change them as often as you like. Name, symbol, template,
+what may peek and what the script may run come from the manifest, and the state cannot widen any of them. One symbol
+and one tint reach the card, the glyph and the peek, so changing either moves all three together.
+
+### Card
+
+Sekilas draws the frame (symbol, title, tint) and your template fills the middle. A half card is 295 × 164 pt.
+
+<img src="images/widget-card.png" width="820" alt="A list card and a value card with numbered parts, then all five templates and the empty state">
+
+### Glyph
+
+The glyph is a symbol, and up to 6 characters of text, beside the notch while the island is closed. It shows only
+while `active` is true and the owner's live activities setting is on. Only one community glyph shows at a time, the one
+from the widget that became active most recently, and it sits after the official glyphs. Each side of the notch is 64 pt
+wide for one glyph, then 76, 92, 106 and 120 for five or more. `glyphText` takes the right side only when no official
+widget has a time to show there.
+
+<img src="images/widget-glyph.png" width="820" alt="The closed island with a widget glyph and short text beside the notch, and the three states of a glyph">
+
+### Peek
+
+A peek drops from the notch as a 448 pt wide banner: the widget's symbol in a tinted tile, the peek's title, the
+widget's name under it, and up to two buttons. The first button is filled with the tint, the second is dark grey.
+Tapping the banner opens the island, and pressing a button runs it and ends the peek.
+
+<img src="images/widget-peek.png" width="820" alt="A peek under the notch with its icon tile, title, subtitle and two buttons, and the numbered parts you control">
+
+### Settings page
+
+Every installed widget gets a page under "Your widgets" in the Settings sidebar. The tile is the first letter of the
+widget's name. Each entry in `settings` becomes a row, and "Allow its peeks" appears when the manifest says
+`"peek": true`. About lists the author, version, card template, network, and the programs the widget can run.
+
+<img src="images/widget-settings.png" width="820" alt="A widget's Settings page with its header, settings rows, About group and buttons, with each part tied to a manifest field">
+
+### Actions
+
+An action is defined once in the manifest and then shown where each push says: under a card's content, as a `buttons`
+card, in About › Runs, or on a peek.
+
+<img src="images/widget-actions.png" width="820" alt="The four places an action can appear, and the two kinds of action, open a link and run a script">
 
 ## How an update reaches the island
 
