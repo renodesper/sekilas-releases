@@ -9,6 +9,11 @@ Three working examples are in [`Examples/Widgets`](../Examples/Widgets): `disk-s
 `ci-status` (Python, a list, uses the network) and `release-countdown` (TypeScript on Node, a countdown). Start from
 the one closest to what you want.
 
+Not sure which field changes which part of the app? This map shows every field of the manifest, the state and a peek
+against the five surfaces. Each surface is drawn in full in [WIDGETS.md](WIDGETS.md#which-part-of-the-app-each-thing-changes).
+
+<img src="images/widget-map.png" width="820" alt="Every widget field against the card, glyph, peek, settings page and actions it changes">
+
 ## Quick start
 
 1. Make a folder with a `widget.json` (the smallest one is below) and a script.
@@ -129,6 +134,11 @@ to 40 characters) and a `type`:
 A script reads setting `repo` as `$SEKILAS_SETTING_REPO`. A toggle is `"true"` or `"false"`. Without a default, a text
 setting is empty, a toggle is `"false"` and a choice is its first option. Changes apply the next time the script runs.
 
+The widget's page in Settings shows its name, description and `settings` rows, then an About group with the author,
+version, card, network and the programs it runs.
+
+<img src="images/widget-settings.png" width="720" alt="A widget Settings page with each part tied to the manifest field that makes it">
+
 ### Actions
 
 Each action has an `id` (lowercase letters, digits, `-` and `_`, up to 32 characters), a `label` (up to 20 characters)
@@ -139,6 +149,10 @@ and at least one of:
   the link to another site. Every `{key}` must name a setting.
 - `run`: a command like `run.command`, started with `SEKILAS_EVENT=action:<id>`.
 
+Where an action shows is decided by the state or the peek, not the manifest:
+
+<img src="images/widget-actions.png" width="720" alt="The four places an action can appear, and the two kinds of action">
+
 ## Templates
 
 Send state with `sekilas set`. Every state has a `template` that matches the manifest's, and these optional fields:
@@ -148,7 +162,7 @@ Send state with `sekilas set`. Every state has a `template` that matches the man
 | `active` | `true` shows the widget's glyph beside the notch. |
 | `glyphText` | Up to 6 characters, like `3` or `12m`, shown on the right of the notch when no official time needs the space. |
 | `tint` | `orange`, `green`, `cyan`, `purple`, `red`, `blue` or `gray`. |
-| `actions` | Up to 2 action ids, shown as buttons at the card's foot. |
+| `actions` | Up to 2 action ids, shown as tinted pills in the free space under the card's content. |
 
 | Template | Fields | Drawn like |
 |---|---|---|
@@ -160,6 +174,18 @@ Send state with `sekilas set`. Every state has a `template` that matches the man
 
 Dates are ISO 8601, like `2026-12-01T09:30:00Z` (fractional seconds are fine). A state may weigh at most 16 KB. The card
 shows its last state after Sekilas restarts, until `sekilas clear` or a new `sekilas set`.
+
+How the card is laid out, the five templates and the empty state:
+
+<img src="images/widget-card.png" width="720" alt="The parts of a card and every template">
+
+How `active` and `glyphText` look beside the notch (one community glyph at a time, wings 64 to 120 pt wide):
+
+<img src="images/widget-glyph.png" width="720" alt="A widget glyph beside the notch in three states">
+
+A peek, from `sekilas peek`. The first `--action` is the main button, filled with the tint; the rest are dark grey:
+
+<img src="images/widget-peek.png" width="720" alt="A peek under the notch with the parts you control">
 
 ## When your script runs
 
